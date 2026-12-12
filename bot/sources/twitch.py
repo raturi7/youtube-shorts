@@ -69,4 +69,8 @@ def fetch(config: dict) -> list[Candidate]:
     kept = [c for c in cands if c.views >= v["twitch_min_views"]]
     log.info("Twitch: %d clips found, %d above %d views",
              len(cands), len(kept), v["twitch_min_views"])
+    if not kept and cands:
+        # Quiet day: fall back to the best-scoring clips instead of posting nothing
+        kept = sorted(cands, key=lambda c: c.score, reverse=True)[:10]
+        log.info("Twitch: none above the threshold, using the top %d by virality score", len(kept))
     return kept

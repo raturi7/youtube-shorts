@@ -48,7 +48,7 @@ streamers:                           # up to 10 are used
 # How "viral" is judged
 virality:
   window_hours: 48          # only clips/videos newer than this
-  twitch_min_views: 3000    # ignore Twitch clips below this
+  twitch_min_views: 500     # prefer Twitch clips above this (falls back to the best clip if none)
   youtube_min_views: 50000  # ignore YouTube videos below this
   youtube_weight: 1.0       # multiply YouTube scores (tune the mix)
   twitch_weight: 1.0
