@@ -1,0 +1,54 @@
+# ─────────────────────────────────────────────────────────────
+#  Daily Shorts bot — configuration
+# ─────────────────────────────────────────────────────────────
+# Only list streamers whose clipping policy you have CHECKED.
+# Set `clip_permission: true` only after confirming they allow
+# clip channels (stream description, Discord rules, a clipping
+# program, or direct written permission). Streamers with
+# `false` are ignored by the bot.
+# Use `python scripts/suggest_top_streamers.py` to see who is
+# currently top on Twitch, then check their policies.
+
+channel_name: "YourChannel"          # shown in the branding strip
+
+streamers:                           # up to 10 are used
+  - name: "ExampleStreamer1"         # credit name shown on video
+    platform: twitch
+    login: "example_login_1"         # twitch.tv/<login>
+    clip_permission: false
+
+  - name: "ExampleStreamer2"
+    platform: youtube
+    channel_id: "UCxxxxxxxxxxxxxxxxxxxxxx"   # must start with UC
+    clip_permission: false
+
+# How "viral" is judged
+virality:
+  window_hours: 48          # only clips/videos newer than this
+  twitch_min_views: 3000    # ignore Twitch clips below this
+  youtube_min_views: 50000  # ignore YouTube videos below this
+  youtube_weight: 1.0       # multiply YouTube scores (tune the mix)
+  twitch_weight: 1.0
+
+# Short format
+short:
+  max_seconds: 58           # keep under 60 to be safe as a Short
+  min_seconds: 12
+  youtube_segment_seconds: 45   # length cut from long YouTube videos
+  caption_words_per_chunk: 3
+  whisper_model: "small"    # tiny | base | small | medium
+  font: "DejaVu Sans"
+
+voiceover:
+  enabled: true
+  voice: "en-US-GuyNeural"  # any edge-tts voice
+  duck_clip_volume: 0.25    # clip volume while the hook is spoken
+
+commentary:
+  model: "claude-sonnet-5-5"
+  language: "English"
+
+upload:
+  privacy: "public"         # public | unlisted | private
+  category_id: "20"         # 20 = Gaming
+  made_for_kids: false
