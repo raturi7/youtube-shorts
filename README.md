@@ -7,7 +7,7 @@ Every day at 10:07 IST, GitHub Actions:
    - **YouTube:** recent uploads/VODs (YouTube Data API); the viral moment is picked from YouTube's "most replayed" heatmap
    - **Virality score** = how far the clip beats that streamer's normal clip views × how fast it's gaining views
 2. **Downloads** the top clip it hasn't used before (`yt-dlp`)
-3. **Transforms** it: Whisper auto-captions, a Claude-written hook with an AI voiceover, a title card, a streamer credit and your channel brand. The output is 1080×1920 with a blurred background
+3. **Transforms** it: Whisper auto-captions, a Gemini-written hook with an AI voiceover, a title card, a streamer credit and your channel brand. The output is 1080×1920 with a blurred background
 4. **Uploads** to your channel with an AI title, description, tags and a link to the original
 5. **Saves** what it uploaded to `data/history.json` so it never posts the same clip twice
 
@@ -32,7 +32,7 @@ This lists the biggest Twitch streamers live right now. Check each one's clippin
 | `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET` | dev.twitch.tv/console → Register Application (any redirect URL, e.g. `http://localhost`) |
 | `YOUTUBE_API_KEY` | Google Cloud Console → enable **YouTube Data API v3** → Credentials → API key |
 | `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` | Run `scripts/get_youtube_refresh_token.py` on your PC (steps are at the top of the file) |
-| `ANTHROPIC_API_KEY` | console.anthropic.com (optional; without it the bot uses template hooks) |
+| `GEMINI_API_KEY` | aistudio.google.com → Get API key (optional; without it the bot uses template hooks). Separate from the Gemini app subscription |
 
 Add each one under **repo → Settings → Secrets and variables → Actions → New repository secret**.
 
@@ -64,7 +64,7 @@ bot/sources/twitch.py          Twitch clip discovery + scoring
 bot/sources/youtube.py         YouTube discovery + scoring
 bot/download.py                download + "most replayed" segment picker
 bot/captions.py                Whisper transcription → styled subtitles
-bot/commentary.py              Claude hook/title/description/tags
+bot/commentary.py              Gemini hook/title/description/tags
 bot/tts.py                     edge-tts voiceover
 bot/render.py                  ffmpeg 9:16 composition
 bot/upload.py                  YouTube upload

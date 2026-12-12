@@ -9,18 +9,41 @@
 # Use `python scripts/suggest_top_streamers.py` to see who is
 # currently top on Twitch, then check their policies.
 
-channel_name: "YourChannel"          # shown in the branding strip
+channel_name: "@Hypewave-h7"          # shown in the branding strip
 
 streamers:                           # up to 10 are used
-  - name: "ExampleStreamer1"         # credit name shown on video
+  # Each one had a LIVE paid clipping campaign on Content Rewards
+  # (contentrewards.com) as of Dec 11, 2026. Campaigns end; re-check
+  # monthly and set clip_permission: false for any that stop.
+  - name: "Jynxzi"
     platform: twitch
-    login: "example_login_1"         # twitch.tv/<login>
-    clip_permission: false
+    login: "jynxzi"
+    clip_permission: true
 
-  - name: "ExampleStreamer2"
-    platform: youtube
-    channel_id: "UCxxxxxxxxxxxxxxxxxxxxxx"   # must start with UC
-    clip_permission: false
+  - name: "Emiru"
+    platform: twitch
+    login: "emiru"
+    clip_permission: true
+
+  - name: "SypherPK"
+    platform: twitch
+    login: "sypherpk"
+    clip_permission: true
+
+  - name: "Lacy"
+    platform: twitch
+    login: "lacy"
+    clip_permission: true
+
+  - name: "Silky"
+    platform: twitch
+    login: "silky"
+    clip_permission: true
+
+  - name: "YourRAGE"
+    platform: twitch
+    login: "yourragegaming"
+    clip_permission: true
 
 # How "viral" is judged
 virality:
@@ -45,7 +68,8 @@ voiceover:
   duck_clip_volume: 0.25    # clip volume while the hook is spoken
 
 commentary:
-  model: "claude-sonnet-5-5"
+  model: "gemini-pro-latest"        # always the newest Gemini Pro
+  backup_model: "gemini-flash-latest"  # used if Pro fails or is rate-limited
   language: "English"
 
 upload:

@@ -26,16 +26,22 @@ creds = flow.run_local_server(port=0, access_type="offline", prompt="consent")
 info = json.loads(secret.read_text())
 info = info.get("installed") or info.get("web")
 
-from googleapiclient.discovery import build
-
-me = build("youtube", "v3", credentials=creds).channels().list(
-    part="snippet", mine=True).execute().get("items", [])
-if not me:
-    raise SystemExit("This Google account has no YouTube channel. Create one first, then rerun.")
-print(f"\n✅ Linked channel: {me[0]['snippet']['title']}  (id {me[0]['id']})")
-print("   If this is the wrong channel, rerun and pick the right account/brand channel.")
-
 print("\nAdd these as GitHub repository secrets:\n")
 print("YT_CLIENT_ID     =", info["client_id"])
 print("YT_CLIENT_SECRET =", info["client_secret"])
 print("YT_REFRESH_TOKEN =", creds.refresh_token)
+
+# Optional: confirm which channel was linked (direct HTTPS call, short timeout)
+try:
+    import requests
+    r = requests.get(
+        "https://www.googleapis.com/youtube/v3/channels",
+        params={"part": "snippet", "mine": "true"},
+        headers={"Authorization": f"Bearer {creds.token}"}, timeout=20)
+    items = r.json().get("items", [])
+    if items:
+        print(f"\n✅ Linked channel: {items[0]['snippet']['title']}  (id {items[0]['id']})")
+    else:
+        print("\n⚠️  This Google account has no YouTube channel. Create one, then rerun.")
+except Exception as e:
+    print(f"\n(Couldn't confirm the channel name: {e}. The values above are still valid.)")
