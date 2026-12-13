@@ -9,9 +9,10 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 import shutil
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 from . import captions, commentary, render, tts, upload
 from .common import (OUTPUT, SkipCandidate, load_config, load_history, log,
@@ -77,6 +78,20 @@ def make_short(c, cfg: dict) -> tuple:
     return out, meta
 
 
+IST = timezone(timedelta(hours=5, minutes=30))
+
+
+def already_posted_today() -> bool:
+    today = datetime.now(IST).date()
+    for h in load_history():
+        try:
+            if datetime.fromisoformat(h["uploaded_at"]).astimezone(IST).date() == today:
+                return True
+        except (KeyError, ValueError):
+            continue
+    return False
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-upload", action="store_true")
@@ -85,6 +100,13 @@ def main() -> int:
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg = load_config()
+
+    # Scheduled runs fire several times a day as a backup (GitHub sometimes
+    # skips scheduled runs). Only the first successful one should post.
+    # Manual "Run workflow" clicks always post.
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and already_posted_today():
+        log.info("Today's Short is already uploaded — nothing to do.")
+        return 0
     cands = gather(cfg)
     if not cands:
         log.error("No new viral clips found today.")
