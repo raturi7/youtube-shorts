@@ -2,7 +2,9 @@ name: Daily Short
 
 on:
   schedule:
-    - cron: "37 4 * * *"      # 04:37 UTC = 10:07 IST, every day
+    - cron: "37 4 * * *"      # 10:07 IST  (main daily run)
+    - cron: "37 6 * * *"      # 12:07 IST  (backup if GitHub skipped the first)
+    - cron: "37 8 * * *"      # 14:07 IST  (second backup)
   workflow_dispatch:          # "Run workflow" button for manual runs
 
 permissions:
